@@ -58,11 +58,11 @@ jobs:
           YOUTUBE_CLIENT_SECRETS_JSON: ${{ secrets.YOUTUBE_CLIENT_SECRETS_JSON }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
         run: |
-          cat << 'EOF' > .env
-          GEMINI_API_KEY=${GEMINI_API_KEY}
-          ELEVENLABS_API_KEY=${ELEVENLABS_API_KEY}
-          YOUTUBE_CLIENT_SECRETS_FILE=client_secrets.json
-          EOF
+          {
+            printf 'GEMINI_API_KEY=%s\n' "$GEMINI_API_KEY"
+            printf 'ELEVENLABS_API_KEY=%s\n' "$ELEVENLABS_API_KEY"
+            printf 'YOUTUBE_CLIENT_SECRETS_FILE=client_secrets.json\n'
+          } > .env
           if [ -n "$YOUTUBE_CLIENT_SECRETS_JSON" ]; then
             printf '%s' "$YOUTUBE_CLIENT_SECRETS_JSON" > client_secrets.json
           fi
