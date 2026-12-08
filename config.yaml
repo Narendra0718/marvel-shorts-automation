@@ -1,0 +1,108 @@
+# Marvel Origins Shorts Automation Configuration
+
+STYLE_PREFIX: >
+  Intricate layered paper-cut cardstock art, 3D papercraft shadow box illustration,
+  tactile textured construction paper layers with visible cut edges and paper fibers,
+  soft drop shadows cast between stacked layers, rich depth, recognizable character
+  with detailed expressive face, eyes, hair, and iconic costume crafted from layered
+  cut paper (not a blank silhouette), limited palette (deep navy #0B132B, crimson
+  #B22222, gold accents #D4AF37, warm cream highlights), 9:16 vertical composition,
+  no text, no logos.
+
+palette:
+  deep_navy: "#0B132B"
+  crimson: "#B22222"
+  gold: "#D4AF37"
+
+llm:
+  provider: "gemini"
+  # Ordered priority list: automatically falls back if a model is busy/rate-limited
+  models:
+    - "gemini-4-hydrogen"
+    - "gemini-3.8-flash"
+    - "gemini-3.6-flash"
+    - "gemini-3.5-flash-lite"
+  temperature: 0.7
+  max_retries_per_model: 2
+
+visual_gen:
+  provider: "local_opensource"
+  # Ordered priority list: free local open-source DreamShaper-8 on MPS, with Gemini fallback
+  models:
+    - "local_dreamshaper8"
+    - "gemini-3.1-flash-image"
+    - "gemini-2.5-flash-image"
+  local_model_id: "Lykon/dreamshaper-8"
+  local_steps: 18
+  local_guidance: 7.5
+  aspect_ratio: "9:16"
+  width: 1080
+  height: 1920
+  base_seed: 4200
+
+layer_split:
+  # "auto" = Depth Anything V2 + rembg + inpainting
+  # "separate_layers" = generate each layer separately on transparent/clean background
+  mode: "auto"
+  num_layers: 5
+  layer_names:
+    - "01_far_bg"
+    - "02_mid_bg"
+    - "03_midground"
+    - "04_character"
+    - "05_fg_frame"
+  depth_model: "depth-anything/Depth-Anything-V2-Small-hf"
+  inpaint_method: "opencv_telea"
+  inpaint_radius: 7
+
+voice_gen:
+  provider: "auto"  # "elevenlabs" if ELEVENLABS_API_KEY is set, otherwise "edge_tts"
+  edge_voice: "en-US-AndrewNeural"  # Consistent deep documentary narrator voice
+  edge_rate: "+0%"
+  voice_id: "pNInz6obpgDQGcFmaJgB"  # ElevenLabs narrator voice ID
+  model_id: "eleven_multilingual_v2"
+  stability: 0.55
+  similarity_boost: 0.80
+
+video:
+  width: 1080
+  height: 1920
+  fps: 30
+  # Camera push-in parallax scale from start (1.0) to end per layer (far -> near)
+  parallax_scales: [1.02, 1.05, 1.09, 1.14, 1.20]
+  # Subtle lateral/vertical drift in pixels over the scene duration (far -> near)
+  parallax_shifts_px: [4, 10, 18, 28, 42]
+  # Drop shadow rendered behind each layer onto the layer behind it
+  shadow_offset: [14, 18]
+  shadow_blur: 25
+  shadow_opacity: 0.55
+  # Foreground frame (layer 5) blur & gentle sway
+  fg_blur: 5
+  fg_sway_px: 10
+  # Atmospheric overlays
+  paper_grain_strength: 0.06
+  vignette_strength: 0.38
+  dust_particle_count: 35
+  light_flicker_strength: 0.04
+  # Audio & captions
+  bgm_volume: 0.12
+  intro_card_duration: 1.5
+  transition_duration: 0.35
+
+uploader:
+  category_id: "24"  # Entertainment
+  privacy_status: "private"
+  default_publish_hour_utc: 14
+  tags:
+    - "Marvel"
+    - "MarvelOrigins"
+    - "Shorts"
+    - "Lore"
+    - "PaperCutArt"
+
+paths:
+  characters_file: "characters.json"
+  scenes_dir: "scenes"
+  output_dir: "output"
+  assets_dir: "assets"
+  logs_dir: "logs"

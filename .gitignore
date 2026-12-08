@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.venv/
+__pycache__/
+*.pyc
+scenes/
+logs/
+token.json
+client_secrets.json
+output/**/*.mp4
+output/**/*.mp3
+output/**/*.png
+output/**/script.json
+output/**/timestamps.json
+output/**/upload_preview.json
+!output/**/upload_receipt.json

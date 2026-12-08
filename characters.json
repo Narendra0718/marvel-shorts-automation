@@ -1,0 +1,123 @@
+[
+  {
+    "episode": 1,
+    "id": "captain_america",
+    "name": "Captain America",
+    "era": "1942-1945 - World War II (The First Avenger)",
+    "key_events": [
+      "Frail Steve Rogers volunteers for Project Rebirth",
+      "Receives the Super Soldier Serum and Vita-Rays",
+      "Wields the vibranium shield against Hydra",
+      "Crashes the Valkyrie into the Arctic ice to save millions"
+    ],
+    "connects_to_next": "His disappearance leaves Peggy Carter to carry forward his legacy and build a new defense organization."
+  },
+  {
+    "episode": 2,
+    "id": "peggy_carter",
+    "name": "Peggy Carter",
+    "era": "1946-1947 - Post-WWII (Agent Carter)",
+    "key_events": [
+      "Elite Strategic Scientific Reserve agent navigating post-war espionage",
+      "Clears Howard Stark's name while stopping stolen Leviathan weapons",
+      "Co-founds S.H.I.E.L.D. to protect the world from hidden threats"
+    ],
+    "connects_to_next": "Alongside Peggy, brilliant inventor Howard Stark pioneers the technology and Tesseract research that shape future decades."
+  },
+  {
+    "episode": 3,
+    "id": "howard_stark",
+    "name": "Howard Stark",
+    "era": "1947-1991 - Cold War & S.H.I.E.L.D. Era",
+    "key_events": [
+      "Founds Stark Industries and co-leads early S.H.I.E.L.D. operations",
+      "Recovers the Tesseract from the Arctic ocean floor",
+      "Designs early Arc Reactor concepts before his tragic 1991 assassination"
+    ],
+    "connects_to_next": "In 1995, a cosmic war reaches Earth's skies through Air Force pilot Carol Danvers."
+  },
+  {
+    "episode": 4,
+    "id": "captain_marvel",
+    "name": "Captain Marvel",
+    "era": "1995 - Cosmic Awakening (Captain Marvel)",
+    "key_events": [
+      "Air Force pilot Carol Danvers absorbs energy from a Tesseract-powered engine",
+      "Reclaims her human memories from Kree Starforce conditioning",
+      "Unlocks binary cosmic power and inspires Nick Fury's Avengers Initiative"
+    ],
+    "connects_to_next": "Fifteen years after Fury drafts the Avengers file, Howard Stark's son Tony faces a life-changing ambush in 2010."
+  },
+  {
+    "episode": 5,
+    "id": "iron_man",
+    "name": "Iron Man",
+    "era": "2010 - Dawn of the Modern Hero Age (Iron Man)",
+    "key_events": [
+      "Tony Stark is captured and builds the Mark I armor with a miniaturized Arc Reactor",
+      "Escapes captivity and shuts down Stark Industries' weapons division",
+      "Publicly declares himself Iron Man, ushering in a new era of heroes"
+    ],
+    "connects_to_next": "In 2011, while Tony refines his armor, another scientist's gamma experiment turns him into a fugitive."
+  },
+  {
+    "episode": 6,
+    "id": "hulk",
+    "name": "Hulk",
+    "era": "2011 - Gamma Accident & Exile (The Incredible Hulk)",
+    "key_events": [
+      "Dr. Bruce Banner is exposed to massive gamma radiation during a bio-tech experiment",
+      "Transforms into the unstoppable Hulk when provoked",
+      "Evades military pursuit while searching for a cure and inner control"
+    ],
+    "connects_to_next": "As S.H.I.E.L.D. tracks anomalies across the globe in 2011, an ancient Asgardian weapon falls from the sky in New Mexico."
+  },
+  {
+    "episode": 7,
+    "id": "thor",
+    "name": "Thor",
+    "era": "2011 - Banishment to Midgard (Thor)",
+    "key_events": [
+      "Arrogant Asgardian prince Thor is stripped of Mjolnir and exiled to Earth by Odin",
+      "Learns humility among mortals and faces the Destroyer armor",
+      "Proves himself worthy, regaining his thunderous power to defend both worlds"
+    ],
+    "connects_to_next": "With alien threats now undeniable, S.H.I.E.L.D. deploys its sharpest covert operative, Natasha Romanoff."
+  },
+  {
+    "episode": 8,
+    "id": "black_widow",
+    "name": "Black Widow",
+    "era": "2011-2012 - Red Room to The Avengers",
+    "key_events": [
+      "Trained from childhood in the ruthless Red Room espionage program",
+      "Defects to S.H.I.E.L.D. to wipe the red from her ledger",
+      "Recruits Bruce Banner and stands against the Chitauri invasion of New York"
+    ],
+    "connects_to_next": "The archer who spared her life and fought beside her from the rooftops is Clint Barton."
+  },
+  {
+    "episode": 9,
+    "id": "hawkeye",
+    "name": "Hawkeye",
+    "era": "2011-2012 - S.H.I.E.L.D. Strike Team (The Avengers)",
+    "key_events": [
+      "Master archer Clint Barton serves as S.H.I.E.L.D.'s eyes from above",
+      "Overcomes Loki's mind control during the 2012 Tesseract crisis",
+      "Stands alongside Earth's Mightiest Heroes as a founding Avenger"
+    ],
+    "connects_to_next": "Two years after the Battle of New York, a cosmic outlaw across the galaxy accidentally unites a band of misfits."
+  },
+  {
+    "episode": 10,
+    "id": "star_lord",
+    "name": "Star-Lord",
+    "era": "2014 - Cosmic Outlaw (Guardians of the Galaxy)",
+    "key_events": [
+      "Young Peter Quill is abducted from Earth in 1988 and raised by the Ravagers",
+      "Steals the Orb containing the Power Stone on Morag in 2014",
+      "Unites Gamora, Drax, Rocket, and Groot as the Guardians of the Galaxy"
+    ],
+    "connects_to_next": "Back on Earth in 2015, a thief named Scott Lang inherits Hank Pym's shrinking suit."
+  }
+]
