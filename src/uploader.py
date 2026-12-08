@@ -48,7 +48,7 @@ def build_upload_metadata(
 
     tags = list(dict.fromkeys(ucfg.get("tags", []) + [name.replace(" ", ""), "MarvelOrigins", "Shorts"]))
     status: dict[str, Any] = {
-        "privacyStatus": "private" if publish_at else ucfg.get("privacy_status", "private"),
+        "privacyStatus": "private" if publish_at else ucfg.get("privacy_status", "public"),
         "selfDeclaredMadeForKids": False,
     }
     if publish_at:

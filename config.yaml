@@ -91,7 +91,7 @@ video:
 
 uploader:
   category_id: "24"  # Entertainment
-  privacy_status: "private"
+  privacy_status: "public"
   default_publish_hour_utc: 14
   tags:
     - "Marvel"
