@@ -35,6 +35,10 @@ visual_gen:
   local_model_id: "Lykon/dreamshaper-8"
   local_steps: 18
   local_guidance: 7.5
+  use_lcm_on_cpu: true
+  lcm_lora_id: "latent-consistency/lcm-lora-sdv1-5"
+  lcm_steps: 6
+  lcm_guidance: 1.5
   aspect_ratio: "9:16"
   width: 1080
   height: 1920
