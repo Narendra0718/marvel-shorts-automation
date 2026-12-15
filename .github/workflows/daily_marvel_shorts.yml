@@ -35,8 +35,8 @@ jobs:
           python-version: "3.12"
           cache: "pip"
 
-      - name: Install system ffmpeg
-        run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Install system ffmpeg and fonts
+        run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
 
       - name: Cache HuggingFace and rembg model weights
         uses: actions/cache@v4
@@ -104,5 +104,6 @@ jobs:
           git add -f output/*/upload_receipt.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "chore: record YouTube upload receipt (run #${{ github.run_number }})"
+            git pull --rebase origin main
             git push
           fi

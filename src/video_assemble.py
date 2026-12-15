@@ -309,6 +309,34 @@ def render_single_scene_preview(
     return out_video_path, out_screenshot_path
 
 
+def _load_font(size: int, serif: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    """Load a bold display font across macOS and Linux, never falling back to tiny 10px bitmap."""
+    project_fonts = sorted((Path(__file__).resolve().parent.parent / "assets" / "fonts").glob("*.ttf"))
+    candidates = [str(p) for p in project_fonts]
+    if serif:
+        candidates += [
+            "/System/Library/Fonts/Supplemental/Georgia Bold.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf",
+            "/usr/share/fonts/truetype/liberation/LiberationSerif-Bold.ttf",
+        ]
+    candidates += [
+        "/System/Library/Fonts/Supplemental/Impact.ttf",
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+        "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf",
+    ]
+    for path in candidates:
+        if Path(path).exists():
+            try:
+                return ImageFont.truetype(path, size)
+            except OSError:
+                continue
+    try:
+        return ImageFont.load_default(size=size)
+    except TypeError:
+        return ImageFont.load_default()
+
+
 def _render_intro_card(title: str, episode_num: int, duration: float, cfg: dict[str, Any]) -> list[np.ndarray]:
     """Render a paper-cut style episode intro card."""
     vcfg = cfg["video"]
@@ -323,12 +351,8 @@ def _render_intro_card(title: str, episode_num: int, duration: float, cfg: dict[
     draw.rectangle([margin, margin, w - margin, h - margin], outline=(212, 175, 55), width=6)
     draw.rectangle([margin + 18, margin + 18, w - margin - 18, h - margin - 18], outline=(178, 34, 34), width=3)
 
-    try:
-        font_lg = ImageFont.truetype("/System/Library/Fonts/Supplemental/Impact.ttf", 78)
-        font_sm = ImageFont.truetype("/System/Library/Fonts/Supplemental/Georgia Bold.ttf", 46)
-    except OSError:
-        font_lg = ImageFont.load_default()
-        font_sm = ImageFont.load_default()
+    font_lg = _load_font(78)
+    font_sm = _load_font(46, serif=True)
 
     ep_label = f"MARVEL ORIGINS #{episode_num}"
     char_label = title.split(":", 1)[-1].strip().upper() if ":" in title else title.upper()
@@ -368,19 +392,26 @@ def _draw_papercut_caption(
     w: int,
     h: int,
 ) -> np.ndarray:
-    """Draw animated paper-cut style captions with drop shadow and active-word gold highlight."""
-    pil_img = Image.fromarray(frame_rgb)
-    draw = ImageDraw.Draw(pil_img)
-    try:
-        font = ImageFont.truetype("/System/Library/Fonts/Supplemental/Impact.ttf", 58)
-    except OSError:
-        font = ImageFont.load_default()
-
+    """Draw bold, high-contrast paper-cut captions with backdrop pill and active-word gold highlight."""
+    pil_img = Image.fromarray(frame_rgb).convert("RGBA")
     words = chunk["words"]
     texts = [wd["word"].upper() for wd in words]
     full_line = " ".join(texts)
-    bbox = draw.textbbox((0, 0), full_line, font=font)
+
+    # Auto-fit font size so captions never clip off the 1080px edges
+    tmp_draw = ImageDraw.Draw(pil_img)
+    font_size = 60
+    font = _load_font(font_size)
+    while font_size > 38:
+        font = _load_font(font_size)
+        bbox = tmp_draw.textbbox((0, 0), full_line, font=font)
+        if (bbox[2] - bbox[0]) <= (w - 140):
+            break
+        font_size -= 4
+
+    bbox = tmp_draw.textbbox((0, 0), full_line, font=font)
     total_w = bbox[2] - bbox[0]
+    text_h = bbox[3] - bbox[1]
     y_pos = int(h * 0.78)
     x_cursor = (w - total_w) // 2
 
@@ -388,17 +419,36 @@ def _draw_papercut_caption(
     age = max(0.0, t_rel - chunk["start"])
     y_bounce = int(-8 * math.exp(-age * 14.0))
 
+    # Semi-transparent dark navy pill behind text for guaranteed readability
+    overlay = Image.new("RGBA", pil_img.size, (0, 0, 0, 0))
+    ov_draw = ImageDraw.Draw(overlay)
+    pad_x, pad_y = 32, 18
+    pill_box = [
+        x_cursor - pad_x,
+        y_pos + y_bounce - pad_y,
+        x_cursor + total_w + pad_x,
+        y_pos + y_bounce + text_h + pad_y + 8,
+    ]
+    ov_draw.rounded_rectangle(pill_box, radius=18, fill=(10, 14, 28, 190), outline=(212, 175, 55, 150), width=3)
+    pil_img = Image.alpha_composite(pil_img, overlay)
+
+    draw = ImageDraw.Draw(pil_img)
     space_w = draw.textbbox((0, 0), " ", font=font)[2]
     for wd, txt in zip(words, texts):
         is_active = wd["start"] <= t_rel <= wd["end"] + 0.08
-        color = (212, 175, 55) if is_active else (245, 240, 230)
-        # Paper-cut layered drop shadow
-        draw.text((x_cursor + 5, y_pos + 6 + y_bounce), txt, font=font, fill=(10, 14, 28))
-        draw.text((x_cursor, y_pos + y_bounce), txt, font=font, fill=color)
+        color = (212, 175, 55, 255) if is_active else (250, 246, 238, 255)
+        draw.text(
+            (x_cursor, y_pos + y_bounce),
+            txt,
+            font=font,
+            fill=color,
+            stroke_width=4,
+            stroke_fill=(10, 14, 28, 255),
+        )
         wb = draw.textbbox((0, 0), txt, font=font)
         x_cursor += (wb[2] - wb[0]) + space_w
 
-    return np.asarray(pil_img, dtype=np.uint8)
+    return np.asarray(pil_img.convert("RGB"), dtype=np.uint8)
 
 
 def assemble_episode(
