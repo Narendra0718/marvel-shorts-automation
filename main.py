@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import os
+import subprocess
 from datetime import datetime
 from pathlib import Path
 from typing import Any
@@ -170,12 +172,35 @@ def run_batch(
     return results
 
 
+def _sync_remote_receipts(logger) -> None:
+    """Pull latest upload_receipt.json commits from origin/main before picking the next episode."""
+    if os.environ.get("GITHUB_ACTIONS") == "true":
+        return
+    repo_dir = Path(__file__).resolve().parent
+    try:
+        res = subprocess.run(
+            ["git", "-C", str(repo_dir), "pull", "--ff-only", "origin", "main"],
+            capture_output=True,
+            text=True,
+            timeout=15,
+            check=False,
+        )
+        if res.returncode == 0:
+            logger.info("Synced local repo with origin/main before daily-next.")
+        else:
+            logger.warning("Could not fast-forward from origin/main: %s", res.stderr.strip() or res.stdout.strip())
+    except Exception as exc:
+        logger.warning("Skipping git sync before daily-next: %s", exc)
+
+
 def run_next_daily(
     dry_run: bool = False,
     approved: bool = True,
 ) -> dict[str, Any]:
     """Find the next chronological episode without an upload_receipt.json, render if needed, and upload."""
     cfg = load_config()
+    logger = setup_logger("orchestrator", cfg["paths"].get("logs_dir"))
+    _sync_remote_receipts(logger)
     chars = sorted(load_json(cfg["paths"]["characters_file"]), key=lambda c: int(c["episode"]))
     out_root = Path(cfg["paths"]["output_dir"])
 

@@ -119,5 +119,125 @@
       "Unites Gamora, Drax, Rocket, and Groot as the Guardians of the Galaxy"
     ],
     "connects_to_next": "Back on Earth in 2015, a thief named Scott Lang inherits Hank Pym's shrinking suit."
+  },
+  {
+    "episode": 11,
+    "id": "ant_man",
+    "name": "Ant-Man",
+    "era": "2015 - Pym Particles & Quantum Realm (Ant-Man)",
+    "key_events": [
+      "Ex-con Scott Lang steals Hank Pym's shrinking suit to provide for his daughter",
+      "Trains with Hope van Dyne to command ants and master Pym Particles",
+      "Shrinks subatomic to defeat Yellowjacket and returns from the Quantum Realm"
+    ],
+    "connects_to_next": "That same year in Sokovia, Hydra's Mind Stone experiments awaken extraordinary twins, including Wanda Maximoff."
+  },
+  {
+    "episode": 12,
+    "id": "scarlet_witch",
+    "name": "Scarlet Witch",
+    "era": "2015 - Chaos Magic Awakens (Avengers: Age of Ultron)",
+    "key_events": [
+      "Wanda Maximoff survives Hydra's Mind Stone experiments alongside her brother Pietro",
+      "Allies briefly with Ultron before realizing his plan to destroy humanity",
+      "Channels devastating telekinesis and hex energy to join the Avengers"
+    ],
+    "connects_to_next": "From that same Mind Stone and Ultron's vibranium cradle, a synthetic hero is born."
+  },
+  {
+    "episode": 13,
+    "id": "vision",
+    "name": "Vision",
+    "era": "2015 - Mind Stone Synthezoid (Avengers: Age of Ultron)",
+    "key_events": [
+      "Tony Stark and Bruce Banner upload J.A.R.V.I.S. into Ultron's vibranium body",
+      "Thor's lightning and the Mind Stone bring the synthezoid Vision to life",
+      "Proves his pure heart by lifting Mjolnir and helping destroy Ultron"
+    ],
+    "connects_to_next": "One year later, the Sokovia Accords divide the Avengers and draw Wakanda's prince into the conflict."
+  },
+  {
+    "episode": 14,
+    "id": "black_panther",
+    "name": "Black Panther",
+    "era": "2016 - King of Wakanda (Civil War & Black Panther)",
+    "key_events": [
+      "Prince T'Challa dons the vibranium Panther habit after his father's assassination",
+      "Claims the throne of hidden, technologically advanced Wakanda",
+      "Defeats Killmonger and opens Wakanda's resources to the world"
+    ],
+    "connects_to_next": "During the Avengers' airport clash in Germany, Tony Stark recruits a teenage prodigy from Queens."
+  },
+  {
+    "episode": 15,
+    "id": "spider_man",
+    "name": "Spider-Man",
+    "era": "2016-2017 - Friendly Neighborhood Hero (Spider-Man: Homecoming)",
+    "key_events": [
+      "High schooler Peter Parker gains spider-like powers and fights alongside Iron Man",
+      "Learns responsibility after Tony Stark takes back his high-tech suit",
+      "Stops the Vulture's Chitauri weapons heist in his homemade suit"
+    ],
+    "connects_to_next": "While Earth's tech heroes rise, a brilliant surgeon's shattered hands lead him to the mystic arts."
+  },
+  {
+    "episode": 16,
+    "id": "doctor_strange",
+    "name": "Doctor Strange",
+    "era": "2016-2017 - Master of the Mystic Arts (Doctor Strange)",
+    "key_events": [
+      "Neurosurgeon Stephen Strange loses the use of his hands in a devastating crash",
+      "Trains at Kamar-Taj under the Ancient One to bend reality and magic",
+      "Uses the Time Stone in the Eye of Agamotto to trap Dormammu and save Earth"
+    ],
+    "connects_to_next": "Across the cosmos in 2017, Thor meets a fallen Asgardian warrior stranded on the junk planet Sakaar."
+  },
+  {
+    "episode": 17,
+    "id": "valkyrie",
+    "name": "Valkyrie",
+    "era": "2017 - Fall & Rebirth of Asgard (Thor: Ragnarok)",
+    "key_events": [
+      "Last surviving Valkyrie flees Asgard after Hela slaughters her sisters",
+      "Lives as Scrapper 142 on Sakaar until Thor and Hulk spark her redemption",
+      "Helps defeat Hela and leads the surviving Asgardians into deep space"
+    ],
+    "connects_to_next": "In deep space, the Asgardian refugee ship is intercepted by a warlord hunting the Infinity Stones."
+  },
+  {
+    "episode": 18,
+    "id": "thanos",
+    "name": "Thanos",
+    "era": "2018 - The Infinity Crusade (Avengers: Infinity War)",
+    "key_events": [
+      "The Mad Titan believes half of all life must vanish to save the universe",
+      "Overpowers the Avengers and Guardians to claim all six Infinity Stones",
+      "Snaps his fingers in Wakanda, erasing half of all living beings"
+    ],
+    "connects_to_next": "In the aftermath of the Blip, Wakanda's greatest scientific mind fights to protect her nation's future."
+  },
+  {
+    "episode": 19,
+    "id": "shuri",
+    "name": "Shuri",
+    "era": "2018-2023 - Wakanda's Genius & Protector (Black Panther: Wakanda Forever)",
+    "key_events": [
+      "Princess Shuri pioneers Wakanda's vibranium weapons, suits, and medical tech",
+      "Attempts to safely extract the Mind Stone from Vision during Thanos's invasion",
+      "Rises from grief after the Blip to carry on the Black Panther mantle"
+    ],
+    "connects_to_next": "As the world rebuilds, a martial arts master in San Francisco confronts the ancient power of the Ten Rings."
+  },
+  {
+    "episode": 20,
+    "id": "shang_chi",
+    "name": "Shang-Chi",
+    "era": "2023-2024 - Legend of the Ten Rings (Shang-Chi)",
+    "key_events": [
+      "Trained as a lethal assassin by his immortal father Wenwu, leader of the Ten Rings",
+      "Escapes to San Francisco before being drawn into the hidden realm of Ta Lo",
+      "Masters his mother's wind-and-water style to wield the Ten Rings and slay the Dweller-in-Darkness"
+    ],
+    "connects_to_next": "Meanwhile, cosmic energies awaken ancient immortals who have watched over Earth for millennia."
   }
 ]
