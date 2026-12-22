@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import base64
 import subprocess
+import time
 from pathlib import Path
 from typing import Any
 
@@ -111,6 +112,49 @@ def _run_elevenlabs(
     return words
 
 
+def _synthesize_edge_tts_with_retry(
+    text: str,
+    primary_voice: str,
+    rate: str,
+    out_mp3: Path,
+    logger: Any,
+    attempts_per_voice: int = 3,
+) -> list[dict[str, Any]]:
+    """Run Edge TTS with retries and fallback voices to handle transient 1006/rate-limit errors."""
+    fallback_voices = [primary_voice, "en-US-GuyNeural", "en-US-ChristopherNeural", "en-US-EricNeural"]
+    voices = list(dict.fromkeys(v for v in fallback_voices if v))
+    last_exc: Exception | None = None
+
+    for voice in voices:
+        for attempt in range(1, attempts_per_voice + 1):
+            try:
+                logger.info(
+                    "Synthesizing voiceover via Edge TTS (voice=%s, attempt %d/%d)...",
+                    voice,
+                    attempt,
+                    attempts_per_voice,
+                )
+                words = asyncio.run(_run_edge_tts(text, voice, rate, out_mp3))
+                if out_mp3.exists() and out_mp3.stat().st_size > 0:
+                    return words
+                raise RuntimeError(f"Edge TTS produced empty audio file for voice={voice}")
+            except Exception as exc:
+                last_exc = exc
+                if out_mp3.exists():
+                    out_mp3.unlink(missing_ok=True)
+                logger.warning(
+                    "Edge TTS failed (voice=%s, attempt %d/%d): %s",
+                    voice,
+                    attempt,
+                    attempts_per_voice,
+                    exc,
+                )
+                if attempt < attempts_per_voice:
+                    time.sleep(3 * attempt)
+
+    raise RuntimeError(f"Edge TTS failed across all voices {voices}: {last_exc}") from last_exc
+
+
 def generate_voiceover(
     script_data: dict[str, Any],
     cfg: dict[str, Any],
@@ -149,8 +193,7 @@ def generate_voiceover(
     else:
         edge_voice = vcfg.get("edge_voice", "en-US-AndrewNeural")
         edge_rate = vcfg.get("edge_rate", "+0%")
-        logger.info("Synthesizing voiceover via Edge TTS (voice=%s)...", edge_voice)
-        words = asyncio.run(_run_edge_tts(text, edge_voice, edge_rate, audio_path))
+        words = _synthesize_edge_tts_with_retry(text, edge_voice, edge_rate, audio_path, logger)
 
     duration = _probe_duration(audio_path)
     save_json(ts_path, {"duration": duration, "words": words})
